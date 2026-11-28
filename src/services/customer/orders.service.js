@@ -164,3 +164,159 @@ export async function create({ customerId, data }) {
     created_at: order.createdAt,
   };
 }
+
+function formatAddress(address) {
+  if (!address) return null;
+  const parts = [address.street, address.number, address.neighborhood, address.city]
+    .filter((part) => typeof part === "string" && part.trim())
+    .map((part) => part.trim());
+  return parts.join(", ");
+}
+
+// TASK 8 — GET /orders/:id
+export async function get({ customerId, orderId }) {
+  const order = await prisma.order.findFirst({
+    where: { id: orderId, customerId },
+    include: {
+      restaurant: { select: { id: true, name: true } },
+      address: true,
+      items: { include: { menuItem: { select: { id: true, name: true } } } },
+      payment: true,
+    },
+  });
+
+  if (!order) throw httpError(404, "Pedido não encontrado");
+
+  return {
+    id: order.id,
+    customer_id: order.customerId,
+    restaurant: {
+      id: order.restaurant.id,
+      name: order.restaurant.name,
+    },
+    address: order.address,
+    status: order.status,
+    total: roundMoney(order.total),
+    delivery_fee: roundMoney(order.deliveryFee),
+    discount: roundMoney(order.discount),
+    items: order.items.map((item) => ({
+      id: item.id,
+      menu_item_id: item.menuItemId,
+      name: item.menuItem?.name ?? null,
+      unit_price: roundMoney(item.unitPrice),
+      quantity: item.quantity,
+      subtotal: roundMoney(item.subtotal),
+    })),
+    payment: order.payment
+      ? {
+          id: order.payment.id,
+          method: order.payment.method,
+          status: order.payment.status,
+          amount: roundMoney(order.payment.amount),
+          paid_at: order.payment.paidAt,
+        }
+      : null,
+    notes: order.notes,
+    cancellation_reason: order.cancellationReason,
+    customer_address: formatAddress(order.address),
+    created_at: order.createdAt,
+    updated_at: order.updatedAt,
+  };
+}
+
+// TASK 9 — PATCH /orders/:id/status
+export async function updateStatus({
+  customerId,
+  restaurantId,
+  actorRole,
+  orderId,
+  status,
+  reason,
+}) {
+  let order;
+  if (restaurantId) {
+    order = await prisma.order.findFirst({
+      where: { id: orderId, restaurantId },
+    });
+  } else if (actorRole === "restaurant_admin") {
+    const restaurant = await prisma.restaurant.findFirst({
+      where: { adminId: customerId },
+    });
+    if (!restaurant) throw httpError(403, "Usuário não autorizado para esta ação");
+    order = await prisma.order.findFirst({
+      where: { id: orderId, restaurantId: restaurant.id },
+    });
+  } else {
+    throw httpError(403, "Usuário não autorizado para esta ação");
+  }
+
+  if (!order) throw httpError(404, "Pedido não encontrado");
+
+  const allowedTransitions = {
+    PENDING: ["ACCEPTED", "REJECTED"],
+    ACCEPTED: ["PREPARING", "REJECTED"],
+    PREPARING: ["READY_FOR_PICKUP", "REJECTED"],
+  };
+
+  if (!allowedTransitions[order.status]?.includes(status)) {
+    throw httpError(400, "Transição de status inválida");
+  }
+
+  const updated = await prisma.order.update({
+    where: { id: order.id },
+    data: {
+      status,
+      ...(status === "REJECTED" && {
+        cancellationReason: reason,
+      }),
+    },
+  });
+
+  return {
+    id: updated.id,
+    status: updated.status,
+    updated_at: updated.updatedAt,
+  };
+}
+
+// TASK 10 — PATCH /orders/:id/cancel
+export async function cancel({ customerId, orderId, cancellationReason }) {
+  const order = await prisma.order.findFirst({
+    where: { id: orderId, customerId },
+    include: { payment: true },
+  });
+  if (!order) throw httpError(404, "Pedido não encontrado");
+
+  if (!["PENDING", "ACCEPTED"].includes(order.status)) {
+    throw httpError(400, "Pedido não pode mais ser cancelado");
+  }
+
+  const updated = await prisma.$transaction(async (tx) => {
+    const cancelled = await tx.order.update({
+      where: { id: order.id },
+      data: {
+        status: "CANCELLED",
+        cancellationReason,
+      },
+    });
+
+    if (order.payment && order.payment.status === "paid") {
+      await tx.payment.update({
+        where: { id: order.payment.id },
+        data: { status: "refunded" },
+      });
+    }
+
+    return cancelled;
+  });
+
+  return {
+    id: updated.id,
+    status: updated.status,
+    cancellation_reason: updated.cancellationReason,
+    updated_at: updated.updatedAt,
+  };
+}
+
+const roundMoney = (value) =>
+  Math.round((Number(value ?? 0) + Number.EPSILON) * 100) / 100;

@@ -17,6 +17,7 @@ import cors from "cors";
 import publicRouters from "./src/routers/public.router.js";
 import ownerRouters from "./src/routers/owner/index.js";
 import deliveryRouters from "./src/routers/delivery/index.js";
+import driverReviewsRouter from "./src/routers/delivery/reviews.router.js";
 
 import cookieParser from "cookie-parser";
 const swaggerFile = JSON.parse(readFileSync("./swagger-output.json", "utf-8"));
@@ -43,10 +44,11 @@ app.use("/auth", authRouter);
 app.use("/me", apiLimiter, authOrBypass, meRouter);
 app.use("/orders", apiLimiter, authOrBypass, ordersRouter);
 app.use("/restaurants", apiLimiter, restaurantsRouter);
+app.use("/drivers", apiLimiter, driverReviewsRouter);
 app.use("/drivers", apiLimiter, authToken, deliveryRouters);
-app.use("/api", apiLimiter, apiKeyAuth, publicRouters);
 // TODO: reativar authToken quando o fluxo de autenticação estiver pronto
 // app.use("/api/owner", apiLimiter, authToken, ownerRouters);
 app.use("/api/owner", apiLimiter, ownerRouters);
+app.use("/api", apiLimiter, apiKeyAuth, publicRouters);
 
 app.listen(3000, () => console.log("Rodando na porta 3000"));

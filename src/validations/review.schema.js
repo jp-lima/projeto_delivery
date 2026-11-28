@@ -8,6 +8,9 @@ export const listRestaurantReviewsQuerySchema = z.object({
   limit: z.coerce.number().int().min(1).max(100).default(10),
 });
 
+// GET /drivers/:id/reviews (query params)
+export const listDriverReviewsQuerySchema = listRestaurantReviewsQuerySchema;
+
 // POST /orders/:id/reviews
 export const createReviewSchema = z.object({
   restaurant_rating: z

@@ -2,6 +2,7 @@ import * as reviewsService from "../services/reviews.service.js";
 import {
   idParamSchema,
   listRestaurantReviewsQuerySchema,
+  listDriverReviewsQuerySchema,
   createReviewSchema,
 } from "../validations/review.schema.js";
 import { zodDetails } from "../utils/httpError.js";
@@ -38,6 +39,38 @@ export async function listByRestaurant(req, res) {
   try {
     const result = await reviewsService.listByRestaurant({
       restaurantId: parsedId.data,
+      ...parsedQuery.data,
+    });
+    return res.status(200).json(result);
+  } catch (error) {
+    return handleError(res, error);
+  }
+}
+
+export async function listByDriver(req, res) {
+  /*
+    #swagger.tags = ['Avaliações']
+    #swagger.parameters['page'] = { in: 'query', type: 'integer' }
+    #swagger.parameters['limit'] = { in: 'query', type: 'integer' }
+  */
+  const parsedId = idParamSchema.safeParse(req.params.id);
+  if (!parsedId.success) {
+    return res
+      .status(400)
+      .json({ error: "ID inválido", details: zodDetails(parsedId.error) });
+  }
+
+  const parsedQuery = listDriverReviewsQuerySchema.safeParse(req.query);
+  if (!parsedQuery.success) {
+    return res.status(400).json({
+      error: "Parâmetros inválidos",
+      details: zodDetails(parsedQuery.error),
+    });
+  }
+
+  try {
+    const result = await reviewsService.listByDriver({
+      driverId: parsedId.data,
       ...parsedQuery.data,
     });
     return res.status(200).json(result);

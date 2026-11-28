@@ -52,6 +52,57 @@ export async function listByRestaurant({ restaurantId, page, limit }) {
   };
 }
 
+// GET /drivers/:id/reviews
+export async function listByDriver({ driverId, page, limit }) {
+  const driver = await prisma.deliveryDriver.findUnique({
+    where: { id: driverId },
+    select: { id: true },
+  });
+
+  if (!driver) {
+    throw httpError(404, "Entregador não encontrado");
+  }
+
+  const where = {
+    driverId,
+    driverRating: { not: null },
+  };
+
+  const [reviews, total, aggregate] = await Promise.all([
+    prisma.review.findMany({
+      where,
+      include: {
+        customer: { select: { name: true } },
+      },
+      orderBy: { createdAt: "desc" },
+      skip: (page - 1) * limit,
+      take: limit,
+    }),
+    prisma.review.count({ where }),
+    prisma.review.aggregate({
+      where,
+      _avg: { driverRating: true },
+    }),
+  ]);
+
+  const averageRating =
+    aggregate._avg.driverRating !== null
+      ? Number(aggregate._avg.driverRating.toFixed(2))
+      : 0;
+
+  return {
+    data: reviews.map((review) => ({
+      id: review.id,
+      customer_name: review.customer?.name ?? null,
+      driver_rating: review.driverRating,
+      comment: review.comment,
+      created_at: review.createdAt,
+    })),
+    average_rating: averageRating,
+    total,
+  };
+}
+
 // POST /orders/:id/reviews
 export async function createForOrder({ orderId, customerId, data }) {
   const { restaurant_rating, driver_rating, comment } = data;

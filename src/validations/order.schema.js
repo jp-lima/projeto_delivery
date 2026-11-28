@@ -58,3 +58,32 @@ export const createOrderSchema = z.object({
   notes: z.string().max(500).optional().nullable(),
   discount: z.number().min(0, "Desconto inválido").optional().default(0),
 });
+
+export const updateOrderStatusSchema = z
+  .object({
+    status: z.enum(ORDER_STATUSES, "Status inválido"),
+    reason: z.string().trim().min(3).max(500).optional(),
+  })
+  .refine((data) => data.status !== "REJECTED" || data.reason, {
+    message: "Motivo da recusa é obrigatório",
+    path: ["reason"],
+  });
+
+export const cancelOrderSchema = z
+  .object({
+    cancellation_reason: z
+      .string()
+      .trim()
+      .min(3, "Motivo do cancelamento deve ter ao menos 3 caracteres")
+      .max(500, "Motivo do cancelamento muito longo")
+      .optional(),
+    reason: z
+      .string()
+      .trim()
+      .min(3, "Motivo do cancelamento deve ter ao menos 3 caracteres")
+      .max(500, "Motivo do cancelamento muito longo")
+      .optional(),
+  })
+  .transform((data) => ({
+    cancellation_reason: data.cancellation_reason ?? data.reason ?? "Cancelado pelo cliente",
+  }));
