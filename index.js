@@ -21,6 +21,7 @@ import deliveryRouters from "./src/routers/delivery/index.js";
 import driverReviewsRouter from "./src/routers/delivery/reviews.router.js";
 
 import cookieParser from "cookie-parser";
+import swaggerUi from "swagger-ui-express";
 const swaggerFile = JSON.parse(readFileSync("./swagger-output.json", "utf-8"));
 
 const app = express();
@@ -40,6 +41,9 @@ app.use(
 );
 app.use(cookieParser());
 app.use("/uploads", express.static("uploads"));
+
+app.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerFile));
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerFile));
 
 app.use("/auth", authRouter);
 app.use("/me", apiLimiter, authOrBypass, meRouter);

@@ -24,7 +24,18 @@ export async function getMe(req, res) {
 }
 
 export async function updateMe(req, res) {
-  /* #swagger.tags = ['Usuário'] */
+  /*
+    #swagger.tags = ['Usuário']
+    #swagger.parameters['body'] = {
+      in: 'body',
+      required: true,
+      schema: {
+        name: "João Pedro",
+        phone: "11999990001",
+        email: "joao@email.com"
+      }
+    }
+  */
   const parsed = updateMeSchema.safeParse(req.body);
   if (!parsed.success) {
     return res
@@ -41,7 +52,17 @@ export async function updateMe(req, res) {
 }
 
 export async function changePassword(req, res) {
-  /* #swagger.tags = ['Usuário'] */
+  /*
+    #swagger.tags = ['Usuário']
+    #swagger.parameters['body'] = {
+      in: 'body',
+      required: true,
+      schema: {
+        current_password: "senhaAtual123",
+        new_password: "novaSenha123"
+      }
+    }
+  */
   const parsed = changePasswordSchema.safeParse(req.body);
   if (!parsed.success) {
     return res

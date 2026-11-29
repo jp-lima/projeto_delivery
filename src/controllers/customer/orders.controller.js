@@ -16,7 +16,14 @@ function handleError(res, error) {
 }
 
 export async function list(req, res) {
-  /* #swagger.tags = ['Pedidos'] */
+  /*
+    #swagger.tags = ['Pedidos']
+    #swagger.parameters['status'] = { in: 'query', type: 'string' }
+    #swagger.parameters['start_date'] = { in: 'query', type: 'string' }
+    #swagger.parameters['end_date'] = { in: 'query', type: 'string' }
+    #swagger.parameters['page'] = { in: 'query', type: 'integer' }
+    #swagger.parameters['limit'] = { in: 'query', type: 'integer' }
+  */
   const parsed = listOrdersQuerySchema.safeParse(req.query);
   if (!parsed.success) {
     return res.status(400).json({
@@ -37,7 +44,26 @@ export async function list(req, res) {
 }
 
 export async function create(req, res) {
-  /* #swagger.tags = ['Pedidos'] */
+  /*
+    #swagger.tags = ['Pedidos']
+    #swagger.parameters['body'] = {
+      in: 'body',
+      required: true,
+      schema: {
+        restaurant_id: "123e4567-e89b-12d3-a456-426614174000",
+        address_id: "123e4567-e89b-12d3-a456-426614174001",
+        items: [
+          {
+            menu_item_id: "123e4567-e89b-12d3-a456-426614174002",
+            quantity: 2
+          }
+        ],
+        payment_method: "pix",
+        notes: "Sem cebola",
+        discount: 0
+      }
+    }
+  */
   const parsed = createOrderSchema.safeParse(req.body);
   if (!parsed.success) {
     return res.status(400).json({
@@ -59,6 +85,7 @@ export async function create(req, res) {
 
 export async function get(req, res) {
   /* #swagger.tags = ['Pedidos'] */
+  /* #swagger.parameters['id'] = { in: 'path', type: 'string' } */
   try {
     const order = await ordersService.get({
       customerId: req.user.id,
@@ -71,7 +98,18 @@ export async function get(req, res) {
 }
 
 export async function updateStatus(req, res) {
-  /* #swagger.tags = ['Pedidos'] */
+  /*
+    #swagger.tags = ['Pedidos']
+    #swagger.parameters['id'] = { in: 'path', type: 'string' }
+    #swagger.parameters['body'] = {
+      in: 'body',
+      required: true,
+      schema: {
+        status: "ACCEPTED",
+        reason: "Pedido aceito pelo restaurante"
+      }
+    }
+  */
   const parsed = updateOrderStatusSchema.safeParse(req.body);
   if (!parsed.success) {
     return res.status(400).json({
@@ -96,7 +134,17 @@ export async function updateStatus(req, res) {
 }
 
 export async function cancel(req, res) {
-  /* #swagger.tags = ['Pedidos'] */
+  /*
+    #swagger.tags = ['Pedidos']
+    #swagger.parameters['id'] = { in: 'path', type: 'string' }
+    #swagger.parameters['body'] = {
+      in: 'body',
+      required: true,
+      schema: {
+        cancellation_reason: "Desisti do pedido"
+      }
+    }
+  */
   const parsed = cancelOrderSchema.safeParse(req.body);
   if (!parsed.success) {
     return res.status(400).json({

@@ -9,7 +9,10 @@ function handleError(res, error) {
 }
 
 export async function get(req, res) {
-  /* #swagger.tags = ['Pagamentos'] */
+  /*
+    #swagger.tags = ['Pagamentos']
+    #swagger.parameters['id'] = { in: 'path', type: 'string' }
+  */
   try {
     const payment = await paymentsService.get({
       customerId: req.user.id,
@@ -22,7 +25,10 @@ export async function get(req, res) {
 }
 
 export async function simulate(req, res) {
-  /* #swagger.tags = ['Pagamentos'] */
+  /*
+    #swagger.tags = ['Pagamentos']
+    #swagger.parameters['id'] = { in: 'path', type: 'string' }
+  */
   try {
     const payment = await paymentsService.simulate({
       customerId: req.user.id,
@@ -35,7 +41,10 @@ export async function simulate(req, res) {
 }
 
 export async function receive(req, res) {
-  /* #swagger.tags = ['Pagamentos'] */
+  /*
+    #swagger.tags = ['Pagamentos']
+    #swagger.parameters['id'] = { in: 'path', type: 'string' }
+  */
   try {
     const payment = await paymentsService.receive({
       restaurantId: req.restaurantId,

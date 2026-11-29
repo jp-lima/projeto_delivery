@@ -6,6 +6,20 @@ import {
 } from "../../validations/menu.schema.js";
 
 export async function create(req, res) {
+  /*
+    #swagger.tags = ['Menu']
+    #swagger.parameters['body'] = {
+      in: 'body',
+      required: true,
+      schema: {
+        name: "Pizza Margherita",
+        description: "Pizza com molho de tomate e queijo",
+        price: 39.9,
+        available: true,
+        category_id: "123e4567-e89b-12d3-a456-426614174000"
+      }
+    }
+  */
   try {
     const validated = createMenuItemSchema.parse(req.body);
 
@@ -30,6 +44,12 @@ export async function create(req, res) {
 }
 
 export async function getAll(req, res) {
+  /*
+    #swagger.tags = ['Menu']
+    #swagger.parameters['name'] = { in: 'query', type: 'string' }
+    #swagger.parameters['category_id'] = { in: 'query', type: 'string' }
+    #swagger.parameters['available'] = { in: 'query', type: 'boolean' }
+  */
   try {
     const filters = {
       name: req.query.name,
@@ -54,6 +74,21 @@ export async function getAll(req, res) {
 }
 
 export async function update(req, res) {
+  /*
+    #swagger.tags = ['Menu']
+    #swagger.parameters['id'] = { in: 'path', type: 'string' }
+    #swagger.parameters['body'] = {
+      in: 'body',
+      required: true,
+      schema: {
+        name: "Pizza Margherita",
+        description: "Pizza com molho de tomate e queijo",
+        price: 42.5,
+        available: false,
+        category_id: "123e4567-e89b-12d3-a456-426614174000"
+      }
+    }
+  */
   try {
     const { id } = req.params;
     idSchema.parse(id);
@@ -82,6 +117,10 @@ export async function update(req, res) {
 }
 
 export async function remove(req, res) {
+  /*
+    #swagger.tags = ['Menu']
+    #swagger.parameters['id'] = { in: 'path', type: 'string' }
+  */
   try {
     const { id } = req.params;
     idSchema.parse(id);

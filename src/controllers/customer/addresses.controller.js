@@ -21,7 +21,23 @@ export async function list(req, res) {
 }
 
 export async function create(req, res) {
-  /* #swagger.tags = ['Endereços'] */
+  /*
+    #swagger.tags = ['Endereços']
+    #swagger.parameters['body'] = {
+      in: 'body',
+      required: true,
+      schema: {
+        street: "Rua das Flores",
+        number: "123",
+        neighborhood: "Centro",
+        city: "São Paulo",
+        state: "SP",
+        cep: "01001000",
+        complement: "Apto 1",
+        is_default: true
+      }
+    }
+  */
   const parsed = addressSchema.safeParse(req.body);
   if (!parsed.success) {
     return res
@@ -39,6 +55,7 @@ export async function create(req, res) {
 
 export async function get(req, res) {
   /* #swagger.tags = ['Endereços'] */
+  /* #swagger.parameters['id'] = { in: 'path', type: 'string' } */
   try {
     const address = await addressesService.get(req.user.id, req.params.id);
     return res.status(200).json(address);
@@ -48,7 +65,24 @@ export async function get(req, res) {
 }
 
 export async function update(req, res) {
-  /* #swagger.tags = ['Endereços'] */
+  /*
+    #swagger.tags = ['Endereços']
+    #swagger.parameters['id'] = { in: 'path', type: 'string' }
+    #swagger.parameters['body'] = {
+      in: 'body',
+      required: true,
+      schema: {
+        street: "Rua das Flores",
+        number: "123",
+        neighborhood: "Centro",
+        city: "São Paulo",
+        state: "SP",
+        cep: "01001-000",
+        complement: "Apto 1",
+        is_default: false
+      }
+    }
+  */
   const parsed = addressSchema.safeParse(req.body);
   if (!parsed.success) {
     return res
@@ -70,6 +104,7 @@ export async function update(req, res) {
 
 export async function remove(req, res) {
   /* #swagger.tags = ['Endereços'] */
+  /* #swagger.parameters['id'] = { in: 'path', type: 'string' } */
   try {
     await addressesService.remove(req.user.id, req.params.id);
     return res.status(204).send();
@@ -80,6 +115,7 @@ export async function remove(req, res) {
 
 export async function setDefault(req, res) {
   /* #swagger.tags = ['Endereços'] */
+  /* #swagger.parameters['id'] = { in: 'path', type: 'string' } */
   try {
     const result = await addressesService.setDefault(
       req.user.id,
