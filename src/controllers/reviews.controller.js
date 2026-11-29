@@ -18,6 +18,7 @@ function handleError(res, error) {
 export async function listByRestaurant(req, res) {
   /*
     #swagger.tags = ['Avaliações']
+    #swagger.description = 'Lista as avaliações de um restaurante.'
     #swagger.parameters['id'] = { in: 'path', type: 'string' }
     #swagger.parameters['page'] = { in: 'query', type: 'integer' }
     #swagger.parameters['limit'] = { in: 'query', type: 'integer' }
@@ -51,6 +52,7 @@ export async function listByRestaurant(req, res) {
 export async function listByDriver(req, res) {
   /*
     #swagger.tags = ['Avaliações']
+    #swagger.description = 'Lista as avaliações de um entregador.'
     #swagger.parameters['id'] = { in: 'path', type: 'string' }
     #swagger.parameters['page'] = { in: 'query', type: 'integer' }
     #swagger.parameters['limit'] = { in: 'query', type: 'integer' }
@@ -84,6 +86,7 @@ export async function listByDriver(req, res) {
 export async function createForOrder(req, res) {
   /*
     #swagger.tags = ['Avaliações']
+    #swagger.description = 'Cria uma avaliação para um pedido entregue.'
     #swagger.parameters['id'] = { in: 'path', type: 'string' }
     #swagger.parameters['body'] = {
       in: 'body',

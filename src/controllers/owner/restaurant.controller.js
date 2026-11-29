@@ -7,6 +7,7 @@ import {
 export async function updateStatus(req, res) {
   /*
     #swagger.tags = ['Restaurantes']
+    #swagger.description = 'Atualiza o status de um restaurante.'
     #swagger.parameters['id'] = { in: 'path', type: 'string' }
     #swagger.parameters['body'] = {
       in: 'body',
@@ -34,6 +35,7 @@ export async function updateStatus(req, res) {
 export async function create(req, res) {
   /*
     #swagger.tags = ['Restaurantes']
+    #swagger.description = 'Cadastra um novo restaurante.'
     #swagger.parameters['body'] = {
       in: 'body',
       required: true,
@@ -82,6 +84,7 @@ export async function create(req, res) {
 export async function update(req, res) {
   /*
     #swagger.tags = ['Restaurantes']
+    #swagger.description = 'Atualiza os dados de um restaurante.'
     #swagger.parameters['id'] = { in: 'path', type: 'string' }
     #swagger.parameters['body'] = {
       in: 'body',

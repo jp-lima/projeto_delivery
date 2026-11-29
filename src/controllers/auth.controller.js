@@ -46,6 +46,7 @@ const createUserSchema = z.object({
 export async function login(req, res) {
   /*
     #swagger.tags = ['Auth']
+    #swagger.description = 'Autentica um usuário com email e senha e retorna tokens de acesso.'
     #swagger.parameters['body'] = {
       in: 'body',
       required: true,
@@ -92,6 +93,7 @@ export async function createUser(req, res) {
 
   /*
      #swagger.tags = ['Auth']
+     #swagger.description = 'Cria um usuário (fluxo administrativo) e retorna tokens de acesso.'
     #swagger.parameters['body'] = {
       in: 'body',
       required: true,
@@ -128,6 +130,7 @@ export async function createUser(req, res) {
 export async function register(req, res) {
   /*
     #swagger.tags = ['Auth']
+    #swagger.description = 'Cadastra um novo usuário no sistema.'
     #swagger.parameters['body'] = {
       in: 'body',
       required: true,
@@ -162,6 +165,7 @@ export async function register(req, res) {
 
 export async function refresh(req, res) {
   /* #swagger.tags = ['Auth'] */
+  /* #swagger.description = 'Renova o access token usando o refresh token do cookie.' */
 
   const token = req.cookies?.[REFRESH_COOKIE];
 
@@ -189,6 +193,7 @@ export async function refresh(req, res) {
 
 export async function logout(req, res) {
   /* #swagger.tags = ['Auth'] */
+  /* #swagger.description = 'Encerra a sessão do usuário e revoga o refresh token.' */
 
   const token = req.cookies?.[REFRESH_COOKIE];
 

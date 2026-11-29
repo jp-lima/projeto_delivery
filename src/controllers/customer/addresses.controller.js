@@ -11,7 +11,10 @@ function handleError(res, error) {
 }
 
 export async function list(req, res) {
-  /* #swagger.tags = ['Endereços'] */
+  /*
+    #swagger.tags = ['Endereços']
+    #swagger.description = 'Lista os endereços do usuário autenticado.'
+  */
   try {
     const result = await addressesService.list(req.user.id);
     return res.status(200).json(result);
@@ -23,6 +26,7 @@ export async function list(req, res) {
 export async function create(req, res) {
   /*
     #swagger.tags = ['Endereços']
+    #swagger.description = 'Cadastra um novo endereço.'
     #swagger.parameters['body'] = {
       in: 'body',
       required: true,
@@ -54,8 +58,11 @@ export async function create(req, res) {
 }
 
 export async function get(req, res) {
-  /* #swagger.tags = ['Endereços'] */
-  /* #swagger.parameters['id'] = { in: 'path', type: 'string' } */
+  /*
+    #swagger.tags = ['Endereços']
+    #swagger.description = 'Retorna um endereço do usuário.'
+    #swagger.parameters['id'] = { in: 'path', type: 'string' }
+  */
   try {
     const address = await addressesService.get(req.user.id, req.params.id);
     return res.status(200).json(address);
@@ -67,6 +74,7 @@ export async function get(req, res) {
 export async function update(req, res) {
   /*
     #swagger.tags = ['Endereços']
+    #swagger.description = 'Atualiza um endereço do usuário.'
     #swagger.parameters['id'] = { in: 'path', type: 'string' }
     #swagger.parameters['body'] = {
       in: 'body',
@@ -103,8 +111,11 @@ export async function update(req, res) {
 }
 
 export async function remove(req, res) {
-  /* #swagger.tags = ['Endereços'] */
-  /* #swagger.parameters['id'] = { in: 'path', type: 'string' } */
+  /*
+    #swagger.tags = ['Endereços']
+    #swagger.description = 'Remove um endereço do usuário.'
+    #swagger.parameters['id'] = { in: 'path', type: 'string' }
+  */
   try {
     await addressesService.remove(req.user.id, req.params.id);
     return res.status(204).send();
@@ -114,8 +125,11 @@ export async function remove(req, res) {
 }
 
 export async function setDefault(req, res) {
-  /* #swagger.tags = ['Endereços'] */
-  /* #swagger.parameters['id'] = { in: 'path', type: 'string' } */
+  /*
+    #swagger.tags = ['Endereços']
+    #swagger.description = 'Define um endereço como padrão.'
+    #swagger.parameters['id'] = { in: 'path', type: 'string' }
+  */
   try {
     const result = await addressesService.setDefault(
       req.user.id,

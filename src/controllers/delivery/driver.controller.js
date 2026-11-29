@@ -18,6 +18,7 @@ function handleError(res, error) {
 export async function register(req, res) {
   /*
     #swagger.tags = ['Entregadores']
+    #swagger.description = 'Cadastra o perfil de entregador do usuário.'
     #swagger.parameters['body'] = {
       in: 'body',
       required: true,
@@ -48,6 +49,7 @@ export async function register(req, res) {
 export async function updateAvailability(req, res) {
   /*
     #swagger.tags = ['Entregadores']
+    #swagger.description = 'Atualiza a disponibilidade do entregador.'
     #swagger.parameters['body'] = {
       in: 'body',
       required: true,
@@ -75,7 +77,10 @@ export async function updateAvailability(req, res) {
 }
 
 export async function listDeliveries(req, res) {
-  /* #swagger.tags = ['Entregadores'] */
+  /*
+    #swagger.tags = ['Entregadores']
+    #swagger.description = 'Lista as entregas do entregador.'
+  */
   try {
     const result = await driverService.listDeliveries({
       driverId: req.driverId,
@@ -89,6 +94,7 @@ export async function listDeliveries(req, res) {
 export async function getHistory(req, res) {
   /*
     #swagger.tags = ['Entregadores']
+    #swagger.description = 'Retorna o histórico de entregas do entregador.'
     #swagger.parameters['start_date'] = { in: 'query', type: 'string' }
     #swagger.parameters['end_date'] = { in: 'query', type: 'string' }
     #swagger.parameters['status'] = { in: 'query', type: 'string' }
@@ -114,6 +120,7 @@ export async function getHistory(req, res) {
 export async function getEarnings(req, res) {
   /*
     #swagger.tags = ['Entregadores']
+    #swagger.description = 'Retorna o resumo de ganhos do entregador.'
     #swagger.parameters['period'] = {
       in: 'query',
       type: 'string',

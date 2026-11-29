@@ -8,6 +8,7 @@ import {
 export async function create(req, res) {
   /*
     #swagger.tags = ['Menu']
+    #swagger.description = 'Cria um item no cardápio do restaurante.'
     #swagger.parameters['body'] = {
       in: 'body',
       required: true,
@@ -46,6 +47,7 @@ export async function create(req, res) {
 export async function getAll(req, res) {
   /*
     #swagger.tags = ['Menu']
+    #swagger.description = 'Lista os itens do cardápio do restaurante.'
     #swagger.parameters['name'] = { in: 'query', type: 'string' }
     #swagger.parameters['category_id'] = { in: 'query', type: 'string' }
     #swagger.parameters['available'] = { in: 'query', type: 'boolean' }
@@ -76,6 +78,7 @@ export async function getAll(req, res) {
 export async function update(req, res) {
   /*
     #swagger.tags = ['Menu']
+    #swagger.description = 'Atualiza um item do cardápio.'
     #swagger.parameters['id'] = { in: 'path', type: 'string' }
     #swagger.parameters['body'] = {
       in: 'body',
@@ -119,6 +122,7 @@ export async function update(req, res) {
 export async function remove(req, res) {
   /*
     #swagger.tags = ['Menu']
+    #swagger.description = 'Remove um item do cardápio.'
     #swagger.parameters['id'] = { in: 'path', type: 'string' }
   */
   try {

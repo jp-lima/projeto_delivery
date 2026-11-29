@@ -1,6 +1,6 @@
 {
-  "swagger": "2.0",
-  "openapi": "2.0.0",
+  "swagger": "3.0",
+  "openapi": "3.0.0",
   "info": {
     "title": "Delivery Project API",
     "description": "API do sistema de delivery",
@@ -15,7 +15,7 @@
     "/auth/login": {
       "post": {
         "tags": ["Auth"],
-        "description": "",
+        "description": "Autentica um usuário com email e senha e retorna tokens de acesso.",
         "parameters": [
           {
             "name": "body",
@@ -52,7 +52,7 @@
     "/auth/register": {
       "post": {
         "tags": ["Auth"],
-        "description": "",
+        "description": "Cadastra um novo usuário no sistema.",
         "parameters": [
           {
             "name": "body",
@@ -101,7 +101,7 @@
     "/auth/create": {
       "post": {
         "tags": ["Auth"],
-        "description": "",
+        "description": "Cria um usuário (fluxo administrativo) e retorna tokens de acesso.",
         "parameters": [
           {
             "name": "body",
@@ -153,7 +153,7 @@
     "/auth/refresh": {
       "post": {
         "tags": ["Auth"],
-        "description": "",
+        "description": "Renova o access token usando o refresh token do cookie.",
         "responses": {
           "200": {
             "description": "OK"
@@ -167,7 +167,7 @@
     "/auth/logout": {
       "post": {
         "tags": ["Auth"],
-        "description": "",
+        "description": "Encerra a sessão do usuário e revoga o refresh token.",
         "parameters": [
           {
             "name": "authorization",
@@ -188,7 +188,7 @@
     "/me/": {
       "get": {
         "tags": ["Usuário"],
-        "description": "",
+        "description": "Retorna os dados do usuário autenticado.",
         "responses": {
           "200": {
             "description": "OK"
@@ -197,7 +197,7 @@
       },
       "put": {
         "tags": ["Usuário"],
-        "description": "",
+        "description": "Atualiza os dados do usuário autenticado.",
         "parameters": [
           {
             "name": "body",
@@ -235,7 +235,7 @@
     "/me/password": {
       "patch": {
         "tags": ["Usuário"],
-        "description": "",
+        "description": "Altera a senha do usuário autenticado.",
         "parameters": [
           {
             "name": "body",
@@ -269,7 +269,7 @@
     "/orders/": {
       "get": {
         "tags": ["Pedidos"],
-        "description": "",
+        "description": "Lista os pedidos do cliente com filtros.",
         "parameters": [
           {
             "name": "status",
@@ -308,7 +308,7 @@
       },
       "post": {
         "tags": ["Pedidos"],
-        "description": "",
+        "description": "Cria um novo pedido em um restaurante.",
         "parameters": [
           {
             "name": "body",
@@ -370,7 +370,7 @@
     "/orders/{id}": {
       "get": {
         "tags": ["Pedidos"],
-        "description": "",
+        "description": "Retorna os detalhes de um pedido.",
         "parameters": [
           {
             "name": "id",
@@ -389,7 +389,7 @@
     "/orders/{id}/status": {
       "patch": {
         "tags": ["Pedidos"],
-        "description": "",
+        "description": "Atualiza o status de um pedido.",
         "parameters": [
           {
             "name": "id",
@@ -429,7 +429,7 @@
     "/orders/{id}/cancel": {
       "patch": {
         "tags": ["Pedidos"],
-        "description": "",
+        "description": "Cancela um pedido do cliente.",
         "parameters": [
           {
             "name": "id",
@@ -465,7 +465,7 @@
     "/orders/{id}/payment": {
       "get": {
         "tags": ["Pagamentos"],
-        "description": "",
+        "description": "Consulta o pagamento de um pedido.",
         "parameters": [
           {
             "name": "id",
@@ -484,7 +484,7 @@
     "/orders/{id}/payment/simulate": {
       "post": {
         "tags": ["Pagamentos"],
-        "description": "",
+        "description": "Simula o pagamento de um pedido.",
         "parameters": [
           {
             "name": "id",
@@ -503,7 +503,7 @@
     "/orders/{id}/reviews": {
       "post": {
         "tags": ["Avaliações"],
-        "description": "",
+        "description": "Cria uma avaliação para um pedido entregue.",
         "parameters": [
           {
             "name": "id",
@@ -550,7 +550,7 @@
     "/addresses/": {
       "get": {
         "tags": ["Endereços"],
-        "description": "",
+        "description": "Lista os endereços do usuário autenticado.",
         "responses": {
           "200": {
             "description": "OK"
@@ -559,7 +559,7 @@
       },
       "post": {
         "tags": ["Endereços"],
-        "description": "",
+        "description": "Cadastra um novo endereço.",
         "parameters": [
           {
             "name": "body",
@@ -617,7 +617,7 @@
     "/addresses/{id}": {
       "get": {
         "tags": ["Endereços"],
-        "description": "",
+        "description": "Retorna um endereço do usuário.",
         "parameters": [
           {
             "name": "id",
@@ -634,7 +634,7 @@
       },
       "put": {
         "tags": ["Endereços"],
-        "description": "",
+        "description": "Atualiza um endereço do usuário.",
         "parameters": [
           {
             "name": "id",
@@ -696,7 +696,7 @@
       },
       "delete": {
         "tags": ["Endereços"],
-        "description": "",
+        "description": "Remove um endereço do usuário.",
         "parameters": [
           {
             "name": "id",
@@ -715,7 +715,7 @@
     "/addresses/{id}/default": {
       "patch": {
         "tags": ["Endereços"],
-        "description": "",
+        "description": "Define um endereço como padrão.",
         "parameters": [
           {
             "name": "id",
@@ -734,7 +734,7 @@
     "/restaurants/{id}/reviews": {
       "get": {
         "tags": ["Avaliações"],
-        "description": "",
+        "description": "Lista as avaliações de um restaurante.",
         "parameters": [
           {
             "name": "id",
@@ -766,7 +766,7 @@
     "/drivers/{id}/reviews": {
       "get": {
         "tags": ["Avaliações"],
-        "description": "",
+        "description": "Lista as avaliações de um entregador.",
         "parameters": [
           {
             "name": "id",
@@ -798,7 +798,7 @@
     "/drivers/register": {
       "post": {
         "tags": ["Entregadores"],
-        "description": "",
+        "description": "Cadastra o perfil de entregador do usuário.",
         "parameters": [
           {
             "name": "body",
@@ -838,7 +838,7 @@
     "/drivers/availability": {
       "patch": {
         "tags": ["Entregadores"],
-        "description": "",
+        "description": "Atualiza a disponibilidade do entregador.",
         "parameters": [
           {
             "name": "body",
@@ -880,7 +880,7 @@
     "/drivers/deliveries": {
       "get": {
         "tags": ["Entregadores"],
-        "description": "",
+        "description": "Lista as entregas do entregador.",
         "responses": {
           "200": {
             "description": "OK"
@@ -903,7 +903,7 @@
     "/drivers/history": {
       "get": {
         "tags": ["Entregadores"],
-        "description": "",
+        "description": "Retorna o histórico de entregas do entregador.",
         "parameters": [
           {
             "name": "start_date",
@@ -946,7 +946,7 @@
     "/drivers/earnings": {
       "get": {
         "tags": ["Entregadores"],
-        "description": "",
+        "description": "Retorna o resumo de ganhos do entregador.",
         "parameters": [
           {
             "name": "period",
@@ -980,7 +980,7 @@
     "/api/owner/restaurants/{id}/status": {
       "patch": {
         "tags": ["Restaurantes"],
-        "description": "",
+        "description": "Atualiza o status de um restaurante.",
         "parameters": [
           {
             "name": "id",
@@ -1019,7 +1019,7 @@
     "/api/owner/restaurants/{id}": {
       "patch": {
         "tags": ["Restaurantes"],
-        "description": "",
+        "description": "Atualiza os dados de um restaurante.",
         "parameters": [
           {
             "name": "id",
@@ -1111,7 +1111,7 @@
     "/api/owner/menu/": {
       "post": {
         "tags": ["Menu"],
-        "description": "",
+        "description": "Cria um item no cardápio do restaurante.",
         "parameters": [
           {
             "name": "body",
@@ -1161,7 +1161,7 @@
       },
       "get": {
         "tags": ["Menu"],
-        "description": "",
+        "description": "Lista os itens do cardápio do restaurante.",
         "parameters": [
           {
             "name": "name",
@@ -1195,7 +1195,7 @@
     "/api/owner/menu/{id}": {
       "patch": {
         "tags": ["Menu"],
-        "description": "",
+        "description": "Atualiza um item do cardápio.",
         "parameters": [
           {
             "name": "id",
@@ -1251,7 +1251,7 @@
       },
       "delete": {
         "tags": ["Menu"],
-        "description": "",
+        "description": "Remove um item do cardápio.",
         "parameters": [
           {
             "name": "id",
@@ -1279,7 +1279,7 @@
     "/api/owner/orders/{id}/status": {
       "patch": {
         "tags": ["Pedidos"],
-        "description": "",
+        "description": "Atualiza o status de um pedido.",
         "parameters": [
           {
             "name": "id",
@@ -1322,7 +1322,7 @@
     "/api/owner/orders/{id}/payment/receive": {
       "post": {
         "tags": ["Pagamentos"],
-        "description": "",
+        "description": "Marca o pagamento como recebido (restaurante).",
         "parameters": [
           {
             "name": "id",
@@ -1344,7 +1344,7 @@
     "/api/owner/register-restaurant/": {
       "post": {
         "tags": ["Restaurantes"],
-        "description": "",
+        "description": "Cadastra um novo restaurante.",
         "parameters": [
           {
             "name": "body",
@@ -1430,7 +1430,7 @@
     "/api/categories": {
       "get": {
         "tags": ["Categorias"],
-        "description": "",
+        "description": "Lista todas as categorias de restaurantes.",
         "responses": {
           "200": {
             "description": "OK"
@@ -1450,7 +1450,7 @@
     "/api/restaurants": {
       "get": {
         "tags": ["Restaurantes"],
-        "description": "",
+        "description": "Lista restaurantes com filtros opcionais.",
         "parameters": [
           {
             "name": "name",
@@ -1497,7 +1497,7 @@
     "/api/restaurants/{id}": {
       "get": {
         "tags": ["Restaurantes"],
-        "description": "",
+        "description": "Retorna os detalhes de um restaurante.",
         "parameters": [
           {
             "name": "id",

@@ -18,6 +18,7 @@ function handleError(res, error) {
 export async function list(req, res) {
   /*
     #swagger.tags = ['Pedidos']
+    #swagger.description = 'Lista os pedidos do cliente com filtros.'
     #swagger.parameters['status'] = { in: 'query', type: 'string' }
     #swagger.parameters['start_date'] = { in: 'query', type: 'string' }
     #swagger.parameters['end_date'] = { in: 'query', type: 'string' }
@@ -46,6 +47,7 @@ export async function list(req, res) {
 export async function create(req, res) {
   /*
     #swagger.tags = ['Pedidos']
+    #swagger.description = 'Cria um novo pedido em um restaurante.'
     #swagger.parameters['body'] = {
       in: 'body',
       required: true,
@@ -84,8 +86,11 @@ export async function create(req, res) {
 }
 
 export async function get(req, res) {
-  /* #swagger.tags = ['Pedidos'] */
-  /* #swagger.parameters['id'] = { in: 'path', type: 'string' } */
+  /*
+    #swagger.tags = ['Pedidos']
+    #swagger.description = 'Retorna os detalhes de um pedido.'
+    #swagger.parameters['id'] = { in: 'path', type: 'string' }
+  */
   try {
     const order = await ordersService.get({
       customerId: req.user.id,
@@ -100,6 +105,7 @@ export async function get(req, res) {
 export async function updateStatus(req, res) {
   /*
     #swagger.tags = ['Pedidos']
+    #swagger.description = 'Atualiza o status de um pedido.'
     #swagger.parameters['id'] = { in: 'path', type: 'string' }
     #swagger.parameters['body'] = {
       in: 'body',
@@ -136,6 +142,7 @@ export async function updateStatus(req, res) {
 export async function cancel(req, res) {
   /*
     #swagger.tags = ['Pedidos']
+    #swagger.description = 'Cancela um pedido do cliente.'
     #swagger.parameters['id'] = { in: 'path', type: 'string' }
     #swagger.parameters['body'] = {
       in: 'body',

@@ -11,6 +11,7 @@ function handleError(res, error) {
 export async function get(req, res) {
   /*
     #swagger.tags = ['Pagamentos']
+    #swagger.description = 'Consulta o pagamento de um pedido.'
     #swagger.parameters['id'] = { in: 'path', type: 'string' }
   */
   try {
@@ -27,6 +28,7 @@ export async function get(req, res) {
 export async function simulate(req, res) {
   /*
     #swagger.tags = ['Pagamentos']
+    #swagger.description = 'Simula o pagamento de um pedido.'
     #swagger.parameters['id'] = { in: 'path', type: 'string' }
   */
   try {
@@ -43,6 +45,7 @@ export async function simulate(req, res) {
 export async function receive(req, res) {
   /*
     #swagger.tags = ['Pagamentos']
+    #swagger.description = 'Marca o pagamento como recebido (restaurante).'
     #swagger.parameters['id'] = { in: 'path', type: 'string' }
   */
   try {

@@ -3,6 +3,7 @@ import * as restaurantsService from "../services/restaurants.service.js";
 export async function getAll(req, res) {
   /*
     #swagger.tags = ['Restaurantes']
+    #swagger.description = 'Lista restaurantes com filtros opcionais.'
     #swagger.parameters['name'] = { in: 'query', type: 'string' }
     #swagger.parameters['category_id'] = { in: 'query', type: 'string' }
     #swagger.parameters['status'] = { in: 'query', type: 'string' }
@@ -28,6 +29,7 @@ export async function getAll(req, res) {
 export async function getById(req, res) {
   /*
     #swagger.tags = ['Restaurantes']
+    #swagger.description = 'Retorna os detalhes de um restaurante.'
     #swagger.parameters['id'] = { in: 'path', type: 'string' }
   */
   try {

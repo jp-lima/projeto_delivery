@@ -52,9 +52,7 @@ app.use("/addresses", apiLimiter, authOrBypass, addressesRouter);
 app.use("/restaurants", apiLimiter, restaurantsRouter);
 app.use("/drivers", apiLimiter, driverReviewsRouter);
 app.use("/drivers", apiLimiter, authToken, deliveryRouters);
-// TODO: reativar authToken quando o fluxo de autenticação estiver pronto
-// app.use("/api/owner", apiLimiter, authToken, ownerRouters);
-app.use("/api/owner", apiLimiter, ownerRouters);
+app.use("/api/owner", apiLimiter, authToken, ownerRouters);
 app.use("/api", apiLimiter, apiKeyAuth, publicRouters);
 
 app.listen(3000, () => console.log("Rodando na porta 3000"));

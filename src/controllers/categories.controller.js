@@ -3,6 +3,7 @@ import * as categoriesService from "../services/categories.service.js";
 export async function getAll(req, res) {
   /*
     #swagger.tags = ['Categorias']
+    #swagger.description = 'Lista todas as categorias de restaurantes.'
   */
   try {
     const result = await categoriesService.list();

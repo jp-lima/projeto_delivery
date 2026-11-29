@@ -14,7 +14,10 @@ function handleError(res, error) {
 }
 
 export async function getMe(req, res) {
-  /* #swagger.tags = ['Usuário'] */
+  /*
+    #swagger.tags = ['Usuário']
+    #swagger.description = 'Retorna os dados do usuário autenticado.'
+  */
   try {
     const user = await userService.getMe(req.user.id);
     return res.status(200).json(user);
@@ -26,6 +29,7 @@ export async function getMe(req, res) {
 export async function updateMe(req, res) {
   /*
     #swagger.tags = ['Usuário']
+    #swagger.description = 'Atualiza os dados do usuário autenticado.'
     #swagger.parameters['body'] = {
       in: 'body',
       required: true,
@@ -54,6 +58,7 @@ export async function updateMe(req, res) {
 export async function changePassword(req, res) {
   /*
     #swagger.tags = ['Usuário']
+    #swagger.description = 'Altera a senha do usuário autenticado.'
     #swagger.parameters['body'] = {
       in: 'body',
       required: true,
