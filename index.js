@@ -1,5 +1,6 @@
 import meRouter from "./src/routers/me.router.js";
 import ordersRouter from "./src/routers/customer/orders.router.js";
+import addressesRouter from "./src/routers/customer/addresses.router.js"; 
 import restaurantsRouter from "./src/routers/restaurants.router.js";
 import { authOrBypass } from "./src/middlewares/authOrBypass.js";
 import express from "express";
@@ -43,6 +44,7 @@ app.use("/uploads", express.static("uploads"));
 app.use("/auth", authRouter);
 app.use("/me", apiLimiter, authOrBypass, meRouter);
 app.use("/orders", apiLimiter, authOrBypass, ordersRouter);
+app.use("/addresses", apiLimiter, authOrBypass, addressesRouter);
 app.use("/restaurants", apiLimiter, restaurantsRouter);
 app.use("/drivers", apiLimiter, driverReviewsRouter);
 app.use("/drivers", apiLimiter, authToken, deliveryRouters);
